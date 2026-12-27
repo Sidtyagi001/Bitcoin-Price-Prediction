@@ -41,6 +41,21 @@ A production-style research platform that forecasts Bitcoin at **+1, +7 and +30 
 
 ---
 
+## At a glance
+
+| Question | Short answer |
+|----------|--------------|
+| **What is this?** | A CPU-only Python research platform with a Streamlit dashboard. It forecasts Bitcoin at +1, +7 and +30 days with eight machine-learning models, evaluates them without look-ahead bias against naive baselines, and scores every published forecast against what actually happened. |
+| **Does any model beat the market?** | No. In the leak-free walk-forward backtest no model meaningfully beat the naive "price in `h` days = today's close" baseline, and directional accuracy is a coin flip (44–56 %). [See the backtest](#walk-forward-backtest-the-honest-test). |
+| **Which models are included?** | Linear Regression, Random Forest, XGBoost, LightGBM, Support Vector Regression, LSTM, GRU and N-BEATS — 24 trained artifacts per run. [Models](#models) |
+| **Where does the data come from?** | Binance Spot public klines (BTCUSDT, used as a BTC/USD proxy, history from 2017-08-17) with Kraken → Coinbase → CoinGecko failover. No API keys. [Data and provenance](#market-data-and-provenance) |
+| **How do I install and run it?** | Python 3.11, no API keys, no GPU: `git clone` → `pip install -r requirements.txt` → `python -m forecasting.train --refresh-data` → `python -m streamlit run app.py`. [Quick start](#quick-start) · [Usage guide](docs/USAGE.md) |
+| **How long does it take?** | Training ~7 minutes on CPU; full walk-forward backtest ~63 minutes; tests ~1 minute; the dashboard opens in seconds once artifacts exist. |
+| **Is it free, and what is the licence?** | No paid services, accounts or keys. No licence has been chosen yet (there is no `LICENSE` file) — ask the owner before reusing the code. [License](#license) |
+| **Is it financial advice?** | No — it is a research and education tool. [Disclaimer](#disclaimer) |
+
+---
+
 ## Why this project exists
 
 The repository began as a single notebook and one CSV (`bitcoin_dataset.csv`, 2010–2018). That dataset has two problems for price prediction: `btc_market_cap ≈ price × supply` sits in the feature set (a target leak that all but hands the answer to any model), and the history ends in January 2018.
@@ -404,7 +419,8 @@ python -m pytest -q
 | [docs/USAGE.md](docs/USAGE.md) | Task guide: install, train, backtest, dashboard tour, record/resolve forecasts, data & caching, CLI reference, Python API, troubleshooting |
 | [docs/PROJECT_GUIDE.md](docs/PROJECT_GUIDE.md) | Architecture and module-by-module walkthrough, design decisions, data flow, how to extend models/features/providers |
 | [docs/AUDIT.md](docs/AUDIT.md) | Audit of the legacy dataset (leakage, sparsity, VIF), evaluation audit, backtest findings, known limitations, reproducibility log |
-| [docs/SEO.md](docs/SEO.md) | Discoverability notes: keywords, description, GitHub topics, suggested social preview, structured content |
+| [docs/SEO.md](docs/SEO.md) | Discoverability notes (SEO · AEO · AIO): keywords, GitHub description and topics, social preview, canonical answers, JSON-LD guidance |
+| [docs/structured-data.json](docs/structured-data.json) | Schema.org JSON-LD (`SoftwareSourceCode` + `FAQPage`) for a future hosted landing page |
 | [llms.txt](llms.txt) | Machine-readable project summary for LLM agents |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Ground rules (no fabricated numbers, no leakage), dev setup, PR checklist |
 | [SECURITY.md](SECURITY.md) | Threat model, what is stored, how to report vulnerabilities |
@@ -426,33 +442,95 @@ python -m pytest -q
 
 ## FAQ
 
-**Do I need an API key or account?** No. All market data comes from public endpoints. An optional CoinGecko demo key only raises rate limits.
+Each question below is answered in its first sentence so it can be read (or quoted by a search engine or AI assistant) on its own.
 
-**Why does the history start in August 2017?** That is the first daily bar of Binance's BTCUSDT pair, the primary provider. The legacy dataset starts in 2010, but it is not used for training (see [docs/AUDIT.md](docs/AUDIT.md)).
+### What is Bitcoin AI — Price Prediction & Market Intelligence Platform?
 
-**Why does the dashboard show forecasts from Linear Regression in the screenshots?** It is simply the first model in the selector. The Prediction Center lets you switch between all eight models and any subset of horizons.
+It is a Python research platform with a Streamlit dashboard that forecasts Bitcoin at +1, +7 and +30 days using eight machine-learning models, backtests them without look-ahead bias against naive baselines, and records every published forecast in an append-only, SHA-256 hash-chained ledger so each prediction can be scored against what actually happened. It runs on CPU, needs no API keys, and is a research and education tool — not a trading system.
 
-**Why is the ledger empty of resolved records?** Because forecasts were recorded on 2026-12-26 with target dates in the future (2026-12-26, 2027-01-01, 2027-01-24). A forecast can only be scored after its target day's close exists. Come back after those dates and press **Resolve pending forecasts** — the tracker will show metrics then.
+### How accurate are the Bitcoin price forecasts?
 
-**What happens if I press "Generate & record in ledger" twice?** Nothing is duplicated. A record is unique per model, horizon, origin date and model version (the training run id); repeats are ignored and reported as "already present". Re-recording after retraining counts as a new version, because it is a different model.
+Not accurate enough to trade on. In the walk-forward backtest directional accuracy is a coin flip (roughly 44–56 %), and no model meaningfully beat the naive "no change" baseline. At +1 day the best models and the naive baseline all sit near 1.7 % MAPE; at +7 days the error is about 4.8–5.6 %; at +30 days it is about 11–16 %. The [Results](#results-reference-run) section lists every number.
 
-**What if the target date's daily bar is missing when I resolve?** The ledger uses the first validated bar after the target date and records that substitution in `actual_date`; it never interpolates. If no later bar exists yet, the record stays pending and is reported as waiting for data.
+### How do I install and run it?
 
-**Can someone edit the ledger to hide a bad prediction?** Any edit to a forecast field breaks the SHA-256 hash chain and `Re-verify hash chain` (and the sidebar) flags the exact record. Deleting records from the end is detectable by comparing against backups; the chain is tamper-evident, not tamper-proof against someone who rewrites the whole database. Resolution fields (actual outcome) are the only columns the app ever updates, and only once, after the fact.
+Install Python 3.11, then run these commands from a terminal (no API keys, no GPU, about 2 GB of free disk):
 
-**Why does the backtest differ from the held-out test table?** Different samples. The test split is one fixed window (2025-08 → 2026-12, 505 days), while the backtest averages ~1,500 rolling origins from November 2022 onward, each predicted with a model trained only on data before that origin. Both are honest; the backtest is larger and more realistic.
+```bash
+git clone https://github.com/Sidtyagi001/Bitcoin-Price-Prediction.git
+cd Bitcoin-Price-Prediction
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1   ·   macOS / Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python -m forecasting.train --refresh-data     # train 8 models x 3 horizons, ~7 min on CPU
+python -m streamlit run app.py                 # open http://localhost:8501
+```
 
-**Why is R² ≈ 0.99 in the Model Laboratory, yet you say the model has no edge?** Because R² on price levels compares against the mean price. When prices trend, any model that predicts "close to today's price" scores high. The naive baseline achieves R² = 0.997 in the backtest at +1 day while doing no modelling at all. Compare RMSE/MAE against naive instead.
+The full walk-through (including the walk-forward backtest and the dashboard tour) is in [Quick start](#quick-start) and [docs/USAGE.md](docs/USAGE.md).
 
-**How long does everything take?** Training: ~7 minutes on CPU. Full walk-forward backtest: ~63 minutes on CPU (most of it Random Forest refits and deep-model refits). Tests: ~1–2 minutes. Dashboard: seconds to first render once artifacts exist.
+### Do I need an API key or account?
 
-**Can I forecast a different coin or a different horizon?** Horizons are configurable in `config/models.yaml` (`horizons`) and via the training CLI. A different symbol needs a provider mapping (currently BTC pairs) and cache naming via `BTC_SYMBOL`; treat that as an extension, not a supported switch.
+No. All market data comes from public endpoints. An optional CoinGecko demo key only raises rate limits.
 
-**Can it run on a GPU?** Yes in principle — PyTorch will use CUDA if you install a CUDA build — but the reference results were produced on CPU and `requirements.txt` pins the CPU wheel. Nothing in the code requires a GPU.
+### Is it free, and can I reuse the code?
 
-**Does the platform place trades?** No. It has no exchange integration, no order placement, no keys and no portfolio logic. It is a research and education tool.
+It is free to run — there are no paid services, accounts or keys. Reuse of the code is a separate question: **no licence has been chosen yet** (the repository has no `LICENSE` file), so default copyright applies and you should ask the owner before reusing it. See [License](#license).
 
-**Where are my trained models and data?** Under `artifacts/` (gitignored runtime data): `artifacts/models/`, `artifacts/cache/`, `artifacts/ledger/predictions.db`, `artifacts/reports/`, `artifacts/logs/`.
+### Why does the history start in August 2017?
+
+That is the first daily bar of Binance's BTCUSDT pair, the primary provider. The legacy dataset starts in 2010, but it is not used for training (see [docs/AUDIT.md](docs/AUDIT.md)).
+
+### Why is the legacy `bitcoin_dataset.csv` not used for training?
+
+Because it leaks the answer. `btc_market_cap` is price × circulating supply, so it correlates with price at r = 0.99978 and hands any model the target; the file also has 181 zero-price rows, 115 missing cells, extreme collinearity (VIF up to ~8,500) and ends in January 2018. It is preserved unchanged for audit only — see [docs/AUDIT.md](docs/AUDIT.md).
+
+### Why does the dashboard show forecasts from Linear Regression in the screenshots?
+
+It is simply the first model in the selector. The Prediction Center lets you switch between all eight models and any subset of horizons.
+
+### Why does the tracker show zero resolved predictions?
+
+Because forecasts were recorded on 2026-12-26 with target dates in the future (2026-12-26, 2027-01-01, 2027-01-24). A forecast can only be scored after its target day's close exists. Come back after those dates and press **Resolve pending forecasts** — the tracker will show metrics then.
+
+### What happens if I press "Generate & record in ledger" twice?
+
+Nothing is duplicated. A record is unique per model, horizon, origin date and model version (the training run id); repeats are ignored and reported as "already present". Re-recording after retraining counts as a new version, because it is a different model.
+
+### What if the target date's daily bar is missing when I resolve?
+
+The ledger uses the first validated bar after the target date and records that substitution in `actual_date`; it never interpolates. If no later bar exists yet, the record stays pending and is reported as waiting for data.
+
+### Can someone edit the ledger to hide a bad prediction?
+
+Any edit to a forecast field breaks the SHA-256 hash chain, and `Re-verify hash chain` (and the sidebar) flags the exact record. Deleting records from the end is detectable by comparing against backups; the chain is tamper-evident, not tamper-proof against someone who rewrites the whole database. Resolution fields (actual outcome) are the only columns the app ever updates, and only once, after the fact.
+
+### Why does the backtest differ from the held-out test table?
+
+Different samples. The test split is one fixed window (2025-08 → 2026-12, 505 days), while the backtest averages ~1,500 rolling origins from November 2022 onward, each predicted with a model trained only on data before that origin. Both are honest; the backtest is larger and more realistic.
+
+### Why is R² ≈ 0.99 in the Model Laboratory, yet you say the model has no edge?
+
+Because R² on price levels compares against the mean price. When prices trend, any model that predicts "close to today's price" scores high. The naive baseline achieves R² = 0.997 in the backtest at +1 day while doing no modelling at all. Compare RMSE/MAE against naive instead.
+
+### How long does everything take?
+
+Training: ~7 minutes on CPU. Full walk-forward backtest: ~63 minutes on CPU (most of it Random Forest refits and deep-model refits). Tests: ~1–2 minutes. Dashboard: seconds to first render once artifacts exist.
+
+### Can I forecast a different coin or a different horizon?
+
+Horizons are configurable in `config/models.yaml` (`horizons`) and via the training CLI. A different symbol needs a provider mapping (currently BTC pairs) and cache naming via `BTC_SYMBOL`; treat that as an extension, not a supported switch.
+
+### Can it run on a GPU?
+
+Yes in principle — PyTorch will use CUDA if you install a CUDA build — but the reference results were produced on CPU and `requirements.txt` pins the CPU wheel. Nothing in the code requires a GPU.
+
+### Does the platform place trades?
+
+No. It has no exchange integration, no order placement, no keys and no portfolio logic. It is a research and education tool.
+
+### Where are my trained models and data?
+
+Under `artifacts/` (gitignored runtime data): `artifacts/models/`, `artifacts/cache/`, `artifacts/ledger/predictions.db`, `artifacts/reports/`, `artifacts/logs/`.
 
 ## Disclaimer
 

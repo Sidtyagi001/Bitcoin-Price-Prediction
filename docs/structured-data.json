@@ -1,0 +1,89 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Bitcoin AI — Price Prediction & Market Intelligence Platform",
+      "description": "CPU-only Python research platform and Streamlit dashboard that forecasts Bitcoin at +1, +7 and +30 days with eight machine-learning models, evaluates them leak-free with walk-forward backtesting against naive baselines, and records every published forecast in an append-only, SHA-256 hash-chained ledger.",
+      "codeRepository": "https://github.com/Sidtyagi001/Bitcoin-Price-Prediction",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.11 (CPU-only; no GPU or API keys required)",
+      "keywords": "bitcoin, price prediction, machine learning, deep learning, walk-forward backtesting, LSTM, GRU, N-BEATS, XGBoost, LightGBM, Random Forest, Streamlit, Plotly, forecast ledger",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "name": "Sidtyagi001",
+        "url": "https://github.com/Sidtyagi001"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Bitcoin AI — Price Prediction & Market Intelligence Platform?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a Python research platform with a Streamlit dashboard that forecasts Bitcoin at +1, +7 and +30 days using eight machine-learning models, backtests them without look-ahead bias against naive baselines, and records every published forecast in an append-only, SHA-256 hash-chained ledger so each prediction can be scored against what actually happened. It runs on CPU, needs no API keys, and is a research and education tool, not a trading system."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can machine learning predict Bitcoin's price?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not in any economically meaningful way in this project's walk-forward backtest. Across 1,498 to 1,511 daily forecast origins from November 2022 to December 2026, no model meaningfully beat the naive baseline of predicting that the price in h days equals today's close. At +1 day the best model (Random Forest, RMSE 1,667.9 USD) was 0.1 percent worse than naive (1,665.9 USD); at +7 days N-BEATS was 0.1 percent better on RMSE (4,309.6 vs 4,314.4 USD) but worse on MAE; at +30 days the naive baseline won by at least 2.4 percent. Directional accuracy ranged from 43.2 to 56.1 percent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which models are included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Eight models: Linear Regression, Random Forest, XGBoost, LightGBM, Support Vector Regression, LSTM, GRU and N-BEATS. Each is trained for +1, +7 and +30 day horizons, producing 24 artifacts per training run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What data is used and do I need an API key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No API key is needed. The platform uses Binance Spot public klines for BTCUSDT as a BTC/USD proxy, with failover to Kraken, Coinbase and CoinGecko (close-only). The reference dataset has 3,418 daily bars from 2017-08-17 to 2026-12-25 with no missing bars."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install and run it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With Python 3.11: git clone https://github.com/Sidtyagi001/Bitcoin-Price-Prediction.git, create and activate a virtual environment, run pip install -r requirements.txt, then python -m forecasting.train --refresh-data (about 7 minutes on CPU) and python -m streamlit run app.py. The full walk-forward backtest takes about 63 minutes on CPU."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the legacy bitcoin_dataset.csv not used for training?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because it leaks the answer: btc_market_cap is price times circulating supply, so it correlates with price at r = 0.99978; the file also has 181 zero-price rows, 115 missing cells, extreme collinearity (VIF up to about 8,500) and ends in January 2018. It is preserved unchanged for audit only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the project financial advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a research and education tool. Forecasts are statistical estimates with wide uncertainty, past performance does not predict future results, and nothing in the project is investment advice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the prediction ledger contain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An append-only SQLite ledger where each forecast is frozen before its outcome is known and hash-chained with SHA-256. At delivery it holds 24 pending forecasts (8 models x 3 horizons from the 2026-12-25 close, targets 2026-12-26, 2027-01-01 and 2027-01-24) and 0 resolved records; the hash chain is intact."
+          }
+        }
+      ]
+    }
+  ]
+}

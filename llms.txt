@@ -75,7 +75,7 @@ Streamlit app (python -m streamlit run app.py) with seven dark-themed sections:
 - [Usage guide](docs/USAGE.md): tasks, CLI reference, configuration, Python API, troubleshooting.
 - [Project guide](docs/PROJECT_GUIDE.md): module-by-module architecture and extension guides.
 - [Audit report](docs/AUDIT.md): legacy leakage analysis, evaluation protocol audit, backtest findings, reproducibility log.
-- [SEO notes](docs/SEO.md): repository description, topics, keywords.
+- [SEO / AEO / AIO notes](docs/SEO.md): repository description, topics, keywords, canonical answers for answer engines, JSON-LD guidance; machine-readable FAQ and project metadata in [docs/structured-data.json](docs/structured-data.json).
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)
 
 ## Caveats
