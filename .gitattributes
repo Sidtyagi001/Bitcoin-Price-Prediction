@@ -1,0 +1,7 @@
+# Preserved legacy material is audit/documentation only.
+# Excluding it keeps GitHub's language bar focused on the platform code.
+data/raw/bitcoin_dataset.csv linguist-vendored
+notebooks/legacy/*.ipynb linguist-documentation
+
+# Screenshots are binary; keep them out of text diffs.
+docs/images/*.png binary
