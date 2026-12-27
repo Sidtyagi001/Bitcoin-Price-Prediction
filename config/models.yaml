@@ -1,0 +1,109 @@
+# Model registry configuration.
+# Every value here is a default that can be overridden from the training CLI
+# (see `python -m forecasting.train --help`).
+
+seed: 42
+
+splits:
+  # Chronological fractions of the supervised samples (never shuffled).
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+
+horizons: [1, 7, 30]       # forecast horizons in days
+
+features:
+  return_lags: [1, 2, 3, 5, 10]
+  sma_windows: [10, 20, 50]
+  ema_windows: [12, 26]
+  rsi_window: 14
+  macd: [12, 26, 9]
+  bollinger: [20, 2.0]
+  atr_window: 14
+  volatility_windows: [20, 60]
+  momentum_windows: [5, 10, 20, 60]
+  volume_window: 20
+  sequence_length: 30       # look-back window for LSTM / GRU / N-BEATS
+
+models:
+  linear_regression:
+    label: "Linear Regression"
+    kind: tabular
+    params: {}
+  random_forest:
+    label: "Random Forest"
+    kind: tabular
+    params:
+      n_estimators: 400
+      max_depth: 8
+      min_samples_leaf: 5
+      max_features: 0.7
+  xgboost:
+    label: "XGBoost"
+    kind: tabular
+    params:
+      n_estimators: 500
+      max_depth: 4
+      learning_rate: 0.03
+      subsample: 0.8
+      colsample_bytree: 0.8
+      min_child_weight: 3
+      reg_lambda: 1.0
+  lightgbm:
+    label: "LightGBM"
+    kind: tabular
+    params:
+      n_estimators: 500
+      learning_rate: 0.03
+      num_leaves: 15
+      min_child_samples: 20
+      subsample: 0.8
+      subsample_freq: 1
+      colsample_bytree: 0.8
+      reg_lambda: 1.0
+  svr:
+    label: "Support Vector Regression"
+    kind: tabular
+    params:
+      C: 0.5
+      epsilon: 0.005
+      gamma: "scale"
+  lstm:
+    label: "LSTM"
+    kind: sequence
+    params:
+      hidden_size: 32
+      num_layers: 1
+      dropout: 0.0
+      epochs: 40
+      patience: 8
+      batch_size: 64
+      learning_rate: 0.001
+  gru:
+    label: "GRU"
+    kind: sequence
+    params:
+      hidden_size: 32
+      num_layers: 1
+      dropout: 0.0
+      epochs: 40
+      patience: 8
+      batch_size: 64
+      learning_rate: 0.001
+  nbeats:
+    label: "N-BEATS"
+    kind: sequence
+    params:
+      hidden_size: 64
+      num_blocks: 2
+      epochs: 40
+      patience: 8
+      batch_size: 64
+      learning_rate: 0.001
+
+# Walk-forward backtest defaults (see evaluation/backtest.py)
+backtest:
+  initial_train_fraction: 0.55   # first 55% of history is the initial training window
+  refit_every: 30                # tabular models refit every N bars
+  deep_refit_every: 180          # sequence models refit every N bars (cheaper on CPU)
+  deep_epochs: 25                # epochs per refit for sequence models during backtests

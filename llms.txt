@@ -1,0 +1,88 @@
+# Bitcoin AI — Price Prediction & Market Intelligence Platform
+
+> An open, CPU-only research platform that forecasts Bitcoin at +1, +7 and +30 days with eight machine-learning models, evaluates them without look-ahead bias (chronological splits plus a walk-forward backtest against naive baselines), and records every published forecast in an append-only, SHA-256 hash-chained ledger. It is a research and education tool, not financial advice.
+
+Repository: https://github.com/Sidtyagi001/Bitcoin-Price-Prediction
+Primary language: Python 3.11 · UI: Streamlit 1.69 + Plotly · License: not yet chosen (no LICENSE file)
+
+## Key facts
+
+- Eight models: Linear Regression, Random Forest, XGBoost, LightGBM, Support Vector Regression, LSTM, GRU, N-BEATS — trained per horizon (+1d, +7d, +30d) = 24 artifacts per run.
+- Target: forward log return log(close[t+h] / close[t]); predicted price = close[t] * exp(predicted log return).
+- Data: Binance Spot public REST klines for BTCUSDT, used and labelled as a BTC/USD proxy. Failover chain Binance → Kraken → Coinbase → CoinGecko (close-only). Validation drops invalid/incomplete rows and reports gaps; nothing is fabricated. Daily cache with TTL; stale fallback is labelled.
+- Reference data window: 3,418 daily bars, 2017-08-17 to 2026-12-25, 30 causal features, 30-bar look-back for sequence models, 0 missing bars. No API keys required.
+- Evaluation: chronological 70/15/15 train/validation/test split (test window 2025-08-07 to 2026-12-25, 505 samples); walk-forward backtest with embargo (train_end = origin - horizon), 3 naive baselines on identical origins.
+- Tests: 130 passing with pytest (synthetic data, no network).
+
+## Honest headline result
+
+In the full walk-forward backtest (8 models + 3 baselines x 3 horizons = 33 series, 1,498-1,511 daily origins from November 2022 to December 2026, 3,777.5 s on CPU), no model meaningfully beat the naive "price in h days = today's close" baseline:
+
+- +1 day: Naive RMSE 1,665.9 USD; best model Random Forest 1,667.9 (+0.1% worse). Directional accuracy 48.8%-51.0%.
+- +7 days: N-BEATS 4,309.6 vs Naive 4,314.4 (0.1% better on RMSE, worse on MAE 3,036.4 vs 3,025.3). Deep sequence models (N-BEATS, GRU, LSTM) are the closest contenders.
+- +30 days: Naive 9,675.7; best model N-BEATS 9,909.6 (+2.4% worse). Naive directional accuracy 56.1%, highest overall.
+- R2 on price levels is high (about 0.997 at +1 day) for both naive and models because prices are autocorrelated; it is not evidence of skill. Compare RMSE/MAE against naive.
+
+## Reference training run (run id 20261226-085004, created 2026-12-26T08:57:08Z)
+
+Held-out test split RMSE (USD) for +1 day / +7 days / +30 days:
+- Random Forest: 1,865.8 / 5,635.7 / 17,474.5
+- LSTM: 1,882.1 / 5,244.2 / 12,615.1
+- GRU: 1,888.2 / 5,222.4 / 12,439.0
+- Linear Regression: 1,901.5 / 5,424.7 / 15,115.0
+- N-BEATS: 1,905.7 / 5,207.7 / 12,286.1
+- XGBoost: 1,993.4 / 6,396.6 / 16,446.7
+- LightGBM: 2,027.3 / 6,273.4 / 19,361.9
+- Support Vector Regression: 2,091.8 / 5,712.8 / 17,381.1
+
+MAPE ranges on the test split: 1.70%-1.91% (+1d), 4.94%-5.87% (+7d), 12.96%-17.61% (+30d). Directional accuracy 43.2%-55.0% (coin-flip territory).
+
+## Prediction vs Reality ledger
+
+- Append-only SQLite ledger at artifacts/ledger/predictions.db. Each record's hash = SHA-256(prev_hash + canonical forecast fields), chained from a genesis hash; resolution (actual outcome) is the only permitted update and happens only after the target date's close is known.
+- State at delivery: 24 pending records (8 models x 3 horizons from the 2026-12-25 close, targets 2026-12-26, 2027-01-01, 2027-01-24), 0 resolved, hash chain intact. No outcomes are fabricated.
+
+## Dashboard
+
+Streamlit app (python -m streamlit run app.py) with seven dark-themed sections:
+1. Market Overview — live ticker, regime, RSI, annualised volatility, drawdown, price history, latest forecasts.
+2. Market Analysis — Candlestick Studio and Technical Dashboard (1h/4h/1d/1w, SMA/EMA/Bollinger, RSI, MACD).
+3. AI Prediction Center — per-model forecasts with empirical 80% intervals; "Generate & record in ledger".
+4. AI Model Laboratory — held-out test leaderboard, inspector, scorecards, feature set, run history.
+5. Backtesting Laboratory — walk-forward results vs baselines, prediction drill-down, CSV download.
+6. Data Center — cache state, provider provenance, validation report, raw data download, legacy dataset summary.
+7. Prediction vs Reality — ledger KPIs, "Resolve pending forecasts", "Re-verify hash chain", explorer and CSV export.
+
+## Quick start
+
+    git clone https://github.com/Sidtyagi001/Bitcoin-Price-Prediction.git
+    cd Bitcoin-Price-Prediction
+    python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    python -m forecasting.train --refresh-data          # ~7 min on CPU
+    python -m evaluation.run_backtests                  # full run ~63 min on CPU; use --baselines-only or --horizons 1 for speed
+    python -m streamlit run app.py
+
+## Legacy dataset (audit)
+
+- data/raw/bitcoin_dataset.csv is the original repository dataset, preserved unchanged (SHA-256 5fcd3a52e7ef...), 2,906 rows x 24 columns, 2010-02-17 to 2018-01-31. It is NOT used for training.
+- Reasons: target leakage via btc_market_cap (r = 0.99978 with price; daily log-return correlation 0.9971), 181 zero-price rows, 115 missing cells, extreme collinearity (VIF up to 8,529), history ends 2018.
+- The original notebook is preserved untouched at notebooks/legacy/bitcoin_price_prediction_exploration.ipynb.
+
+## Documentation
+
+- [README](README.md): overview, screenshots, architecture (Mermaid), results tables, quick start, FAQ, limitations, disclaimer.
+- [Usage guide](docs/USAGE.md): tasks, CLI reference, configuration, Python API, troubleshooting.
+- [Project guide](docs/PROJECT_GUIDE.md): module-by-module architecture and extension guides.
+- [Audit report](docs/AUDIT.md): legacy leakage analysis, evaluation protocol audit, backtest findings, reproducibility log.
+- [SEO notes](docs/SEO.md): repository description, topics, keywords.
+- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)
+
+## Caveats
+
+- No model has demonstrated a meaningful edge over the naive baseline. Forecasts carry wide uncertainty; directional accuracy is about 50%.
+- BTCUSDT is used as a BTC/USD proxy; history starts 2017-08-17.
+- Deep models are small and CPU-only in the reference run.
+- Tracker statistics are not meaningful until recorded forecasts resolve after their target dates.
+- Research and education only. Not financial advice. Past performance does not predict future results.
+- License not yet chosen; no LICENSE file exists.

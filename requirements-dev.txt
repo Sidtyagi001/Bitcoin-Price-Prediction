@@ -1,0 +1,6 @@
+# Bitcoin AI Platform - development / test dependencies
+-r requirements.txt
+pytest>=8.0
+# Optional: only needed to re-capture docs/images screenshots with scripts/capture_screenshots.py
+# (after installing: python -m playwright install chromium — or use an installed Edge/Chrome channel)
+playwright>=1.44
