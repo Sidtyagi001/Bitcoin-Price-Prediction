@@ -3,7 +3,7 @@
 > An open, CPU-only research platform that forecasts Bitcoin at +1, +7 and +30 days with eight machine-learning models, evaluates them without look-ahead bias (chronological splits plus a walk-forward backtest against naive baselines), and records every published forecast in an append-only, SHA-256 hash-chained ledger. It is a research and education tool, not financial advice.
 
 Repository: https://github.com/Sidtyagi001/Bitcoin-Price-Prediction
-Primary language: Python 3.11 · UI: Streamlit 1.69 + Plotly · License: not yet chosen (no LICENSE file)
+Primary language: Python 3.11 · UI: Streamlit 1.69 + Plotly · License: MIT (LICENSE, © 2026 Sidtyagi001)
 
 ## Key facts
 
@@ -76,7 +76,7 @@ Streamlit app (python -m streamlit run app.py) with seven dark-themed sections:
 - [Project guide](docs/PROJECT_GUIDE.md): module-by-module architecture and extension guides.
 - [Audit report](docs/AUDIT.md): legacy leakage analysis, evaluation protocol audit, backtest findings, reproducibility log.
 - [SEO / AEO / AIO notes](docs/SEO.md): repository description, topics, keywords, canonical answers for answer engines, JSON-LD guidance; machine-readable FAQ and project metadata in [docs/structured-data.json](docs/structured-data.json).
-- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) · [License (MIT)](LICENSE)
 
 ## Caveats
 
@@ -85,4 +85,4 @@ Streamlit app (python -m streamlit run app.py) with seven dark-themed sections:
 - Deep models are small and CPU-only in the reference run.
 - Tracker statistics are not meaningful until recorded forecasts resolve after their target dates.
 - Research and education only. Not financial advice. Past performance does not predict future results.
-- License not yet chosen; no LICENSE file exists.
+- Code and documentation are MIT licensed (© 2026 Sidtyagi001); third-party market data fetched at runtime is subject to its providers' terms.

@@ -6,6 +6,7 @@
       "name": "Bitcoin AI — Price Prediction & Market Intelligence Platform",
       "description": "CPU-only Python research platform and Streamlit dashboard that forecasts Bitcoin at +1, +7 and +30 days with eight machine-learning models, evaluates them leak-free with walk-forward backtesting against naive baselines, and records every published forecast in an append-only, SHA-256 hash-chained ledger.",
       "codeRepository": "https://github.com/Sidtyagi001/Bitcoin-Price-Prediction",
+      "license": "https://github.com/Sidtyagi001/Bitcoin-Price-Prediction/blob/main/LICENSE",
       "programmingLanguage": "Python",
       "runtimePlatform": "Python 3.11 (CPU-only; no GPU or API keys required)",
       "keywords": "bitcoin, price prediction, machine learning, deep learning, walk-forward backtesting, LSTM, GRU, N-BEATS, XGBoost, LightGBM, Random Forest, Streamlit, Plotly, forecast ledger",

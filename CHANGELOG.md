@@ -3,6 +3,25 @@
 All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.1] — 2026-12-27
+
+Public-launch follow-up: licence, discoverability and repository polish.
+
+### Added
+
+- **`LICENSE`** — MIT License (© 2026 Sidtyagi001). The README badge, License section, FAQ and At-a-glance row, `llms.txt`, `CONTRIBUTING.md`, `docs/SEO.md`, `docs/AUDIT.md` and `docs/structured-data.json` now reference MIT instead of "not yet chosen".
+- **README "At a glance" table** — eight high-intent questions answered in one cell each, with deep links to the full sections.
+- **README FAQ restructured** — questions are anchorable `###` headings with self-contained first-sentence answers (definition, accuracy, install commands, licence, ledger, R² artefact …).
+- **`docs/SEO.md` for SEO · AEO · AIO** — Answer Engine Optimization and AI Overview / AI assistant guidance: canonical answers, JSON-LD notes, checklist for keeping AI summaries accurate.
+- **`docs/structured-data.json`** — Schema.org `SoftwareSourceCode` + `FAQPage` JSON-LD for a future hosted landing page.
+- **`docs/images/social-preview.png`** — 1280×640 social preview rendered from `banner.svg`.
+- **`.gitattributes`** — legacy CSV and notebook excluded from Linguist language statistics, so the language bar reflects the platform code (Python).
+
+### Changed
+
+- Published to GitHub: `main` pushed to `https://github.com/Sidtyagi001/Bitcoin-Price-Prediction`, commits authored under the owner's GitHub identity.
+- GitHub repository About set: description and 20 topics (see `docs/SEO.md` §2); the social preview image still has to be uploaded in Settings.
+
 ## [2.0.0] — 2026-12-26
 
 Complete rebuild of the repository from a single notebook and CSV into the **Bitcoin AI — Price Prediction & Market Intelligence Platform**. The original dataset and notebook are preserved unchanged for audit and are no longer used for modelling.
@@ -39,8 +58,9 @@ Complete rebuild of the repository from a single notebook and CSV into the **Bit
 
 ### Not included
 
-- No `LICENSE` file — the license is intentionally left to the repository owner's choice.
 - No hosted demo, no exchange/trading integration, no GPU-specific tuning.
+
+_(A `LICENSE` was not part of 2.0.0; the MIT License was added in 2.0.1.)_
 
 ## [1.0.0] — 2018 (original upload)
 

@@ -20,7 +20,9 @@ It covers three overlapping disciplines:
 - An unusual accountability feature: append-only, SHA-256 hash-chained forecast ledger scored against actual outcomes.
 - Ready-to-run: no API keys, CPU-only, 130 tests, one-command training and backtesting.
 
-## 2. GitHub repository settings (owner action)
+## 2. GitHub repository settings
+
+**Status (2026-12-27):** the About description and the 20 topics below are applied to the repository. The social preview image still has to be uploaded in Settings (it is not settable through git or the REST API used for the About box).
 
 **About → Description** (≤ 160 characters, fits GitHub's field):
 
@@ -66,7 +68,7 @@ The README is the main landing page. Its structure is intentionally scannable:
 | Question-shaped `###` headings with a self-contained first sentence | `## FAQ` (18 questions) | headings match real queries ("how accurate", "how do I install", "is it free", "do I need an API key"); every answer still makes sense when extracted alone |
 | Numbers with units and context | Results tables | extractable facts (e.g. naive RMSE 1,665.9 USD at +1 day) instead of vague claims |
 | Stable deep links | `#at-a-glance`, `#quick-start`, `#results-reference-run`, `#faq`, `#license` … | assistants and posts can cite the exact section |
-| Explicit negative answers | FAQ, Limitations, Disclaimer | "no model meaningfully beats naive", "not financial advice", "no licence chosen yet" — they stop wrong summaries |
+| Explicit negative answers | FAQ, Limitations, Disclaimer | "no model meaningfully beats naive", "not financial advice", "no trading integration" — they stop wrong summaries |
 | Same facts across files | README ↔ `llms.txt` ↔ `docs/AUDIT.md` ↔ `docs/structured-data.json` ↔ `CHANGELOG.md` | an assistant that reads two sources gets the same numbers |
 
 ### 4.2 Canonical answers (use these exact facts)
@@ -78,7 +80,7 @@ The README is the main landing page. Its structure is intentionally scannable:
 | Which models are included? | Linear Regression, Random Forest, XGBoost, LightGBM, Support Vector Regression, LSTM, GRU and N-BEATS — 24 trained artifacts per run (+1, +7, +30 days). | README Models |
 | What data is used? | Binance Spot public klines, BTCUSDT used as a BTC/USD proxy from 2017-08-17 (3,418 daily bars to 2026-12-25), with Kraken → Coinbase → CoinGecko failover; no API keys required. | README Market data |
 | How do I run it? | Python 3.11: `pip install -r requirements.txt`, `python -m forecasting.train --refresh-data` (~7 min on CPU), `python -m streamlit run app.py`. | README Quick start · `docs/USAGE.md` |
-| Is it free, and what licence applies? | Free to run locally — no paid services, accounts or keys. No licence has been chosen yet (no `LICENSE` file), so ask the owner before reusing the code. | README License |
+| Is it free, and what licence applies? | Free to run locally — no paid services, accounts or keys. Code and documentation are released under the MIT License (© 2026 Sidtyagi001); third-party market data fetched at runtime stays subject to its providers' terms. | README License · `LICENSE` |
 | What is in the ledger at delivery? | 24 pending forecasts (8 models × 3 horizons from the 2026-12-25 close; targets 2026-12-26, 2027-01-01, 2027-01-24), 0 resolved, hash chain intact. | README Results · `docs/AUDIT.md` |
 | Is it financial advice? | No. It is a research and education tool; forecasts carry wide uncertainty and past performance does not predict future results. | README Disclaimer |
 
@@ -128,15 +130,16 @@ Open Bitcoin forecasting platform: 8 ML models for +1/+7/+30 days, leak-free wal
 
 - **`llms.txt`** at the repository root gives AI agents a compact, accurate summary with canonical links and explicit caveats.
 - **`docs/structured-data.json`** — JSON-LD (`SoftwareSourceCode` + `FAQPage`) for a hosted landing page.
+- **`LICENSE`** — MIT; permissive licensing lets GitHub, search indexes and package mirrors classify and reuse the repository without ambiguity.
 - **`docs/AUDIT.md`** provides the evidence trail that reviewers, journalists and ranking systems look for (dataset fingerprints, leakage analysis, reproducibility log).
 - **`CHANGELOG.md`** documents the evolution (legacy notebook → platform), which helps with "what's new" freshness signals.
 - **Test results and versions** are stated precisely (130 tests passing, Python 3.11, Streamlit 1.69) so nothing is stale or exaggerated.
 
 ## 8. Off-repo checklist for the owner
 
-1. Set the About description and topics above in GitHub repository settings.
-2. Upload `docs/images/social-preview.png` as the social preview image.
-3. Confirm the repository license (currently **not chosen**) — search engines and companies treat unlicensed repositories as "all rights reserved", which limits discovery and reuse.
+1. About description and topics are set (done 2026-12-27); update them here and in repository settings if the positioning changes.
+2. Upload `docs/images/social-preview.png` as the social preview image (Settings → General → Social preview) — not settable by git or the REST API.
+3. License is **MIT** (`LICENSE`, © 2026 Sidtyagi001) and detected by GitHub; keep the copyright line current.
 4. Keep `main` clean: make sure `artifacts/` and `.env` are not committed, and keep `docs/images/*.png` committed.
 5. Verify the README renders on GitHub (banner, badges, Mermaid diagram, screenshot tables, FAQ anchors).
 6. If you deploy a hosted demo, add its URL to the About website field and to the README Quick start, and embed `docs/structured-data.json` in its `<head>`; never link to localhost.

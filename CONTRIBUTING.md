@@ -102,4 +102,4 @@ Feature requests are welcome when they fit the mission (rigorous, explainable BT
 
 This project must never be presented as financial advice or as a trading system with expected profits. Contributions that add "buy/sell signals" should frame them as research indicators with documented limitations, never as recommendations.
 
-By contributing you agree that your work is licensed under the same terms as the rest of the repository (see the note on licensing in the README — a licence has not been chosen yet) and that you will follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+By contributing you agree that your work is licensed under the same terms as the rest of the repository — the [MIT License](LICENSE) (© 2026 Sidtyagi001) — and that you will follow the [Code of Conduct](CODE_OF_CONDUCT.md).

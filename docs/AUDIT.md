@@ -190,7 +190,7 @@ Artifacts produced (all gitignored runtime data, regenerable):
 - `artifacts/models/latest.json`, `artifacts/models/20261226-085004/` (24 model files + manifest).
 - `artifacts/ledger/predictions.db` (24 records).
 
-Not done in this environment: pushing to GitHub (no credentials in the workspace) and creating a LICENSE (owner's decision).
+Not done in the 2026-12-26 build environment: pushing to GitHub and creating a LICENSE. Both were completed on 2026-12-27 — see section 9.
 
 ---
 
@@ -202,6 +202,18 @@ Not done in this environment: pushing to GitHub (no credentials in the workspace
 4. **Refit cadence approximation** — tabular models refit every 30 bars and deep models every 180 during backtests; a stricter daily refit would be more expensive.
 5. **No trading-cost / strategy evaluation** — direction accuracy and price error are measured; profitability is deliberately not claimed.
 6. **Tracker sample is zero-resolved** until after 2026-12-26 and grows slowly (3 horizons; +30d targets take a month). Ledger statistics will be noisy for months.
-7. **Licence not chosen** — no `LICENSE` file exists; reuse terms are undefined until the owner adds one.
+7. **Licence** — resolved 2026-12-27: the repository is MIT-licensed (`LICENSE`, © 2026 Sidtyagi001); third-party market data is not covered by that licence.
 8. **Screenshot capture** — uses Playwright with a locally installed browser (`msedge` channel by default, Chromium as fallback); the exact fonts/rendering can differ slightly across machines.
-9. **Push not performed** — the rebuilt repository exists as local commits on `main`; the owner must push to GitHub (`git push origin main`).
+9. **Push** — resolved 2026-12-27: the rebuilt repository was pushed to GitHub (`main`), and the GitHub About description and topics were set.
+
+---
+
+## 9. Post-delivery log (2026-12-27)
+
+| Item | Result |
+|------|--------|
+| Published to GitHub | `main` pushed to `https://github.com/Sidtyagi001/Bitcoin-Price-Prediction` — three commits on top of the original `a8e1bb1` (platform rebuild; README AEO + docs update; `.gitattributes`), authored under the repository owner's GitHub identity |
+| Live verification | Public page rendered in headless Brave 159: all 17 README images loaded, 19 tables rendered, the Mermaid architecture diagram rendered, commit history linked to the owner's account, language bar `Python 50.7 % · Jupyter Notebook 49.3 %` after `.gitattributes` |
+| Licence | `LICENSE` added — MIT License, © 2026 Sidtyagi001. README badge, License section, FAQ and At-a-glance row, `llms.txt`, `CONTRIBUTING.md`, `docs/SEO.md`, `docs/structured-data.json` and this file updated accordingly |
+| GitHub About | Description and the 20 topics from `docs/SEO.md` §2 set through the GitHub REST API with the owner's stored credential; the social preview image still has to be uploaded manually in Settings |
+| Docs additions | README "At a glance" table and question-shaped FAQ headings; `docs/SEO.md` extended for SEO / AEO / AIO; `docs/structured-data.json`; `docs/images/social-preview.png` (1280×640) |

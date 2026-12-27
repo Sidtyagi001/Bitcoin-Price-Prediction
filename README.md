@@ -8,7 +8,7 @@
 [![Tests: 130 passed](https://img.shields.io/badge/tests-130%20passed-brightgreen)](#testing)
 [![Models: 8](https://img.shields.io/badge/models-8-orange)](#models)
 [![Horizons: 1d · 7d · 30d](https://img.shields.io/badge/horizons-1d%20%C2%B7%207d%20%C2%B7%2030d-f7931a)](#models)
-[![License: not yet chosen](https://img.shields.io/badge/license-not%20yet%20chosen-lightgrey)](#license)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A production-style research platform that forecasts Bitcoin at **+1, +7 and +30 days** with **eight machine-learning models**, evaluates them without look-ahead bias (chronological splits plus a rolling walk-forward backtest against naive baselines), and keeps every published forecast in a **tamper-evident, append-only ledger** so predictions can be scored against what actually happened — in a dark, seven-section Streamlit terminal.
 
@@ -51,7 +51,7 @@ A production-style research platform that forecasts Bitcoin at **+1, +7 and +30 
 | **Where does the data come from?** | Binance Spot public klines (BTCUSDT, used as a BTC/USD proxy, history from 2017-08-17) with Kraken → Coinbase → CoinGecko failover. No API keys. [Data and provenance](#market-data-and-provenance) |
 | **How do I install and run it?** | Python 3.11, no API keys, no GPU: `git clone` → `pip install -r requirements.txt` → `python -m forecasting.train --refresh-data` → `python -m streamlit run app.py`. [Quick start](#quick-start) · [Usage guide](docs/USAGE.md) |
 | **How long does it take?** | Training ~7 minutes on CPU; full walk-forward backtest ~63 minutes; tests ~1 minute; the dashboard opens in seconds once artifacts exist. |
-| **Is it free, and what is the licence?** | No paid services, accounts or keys. No licence has been chosen yet (there is no `LICENSE` file) — ask the owner before reusing the code. [License](#license) |
+| **Is it free, and what is the licence?** | Free to run — no paid services, accounts or keys. Code and docs are released under the **MIT License** (© 2026 Sidtyagi001); third-party market data keeps its providers' terms. [License](#license) · [LICENSE](LICENSE) |
 | **Is it financial advice?** | No — it is a research and education tool. [Disclaimer](#disclaimer) |
 
 ---
@@ -438,7 +438,7 @@ python -m pytest -q
 7. **Tracker sample size.** The ledger currently holds only pending forecasts (targets 2026-12-26 → 2027-01-24). Resolved-sample statistics will be tiny and noisy for a long time; 8 models × 30 days is a handful of outcomes, not a track record.
 8. **No stationarity guarantees.** Relationships learned on 2017–2024 data may not persist; regime change is the norm in crypto.
 9. **Not investment advice, not a trading system.** See the disclaimer below.
-10. **Licence not yet chosen** — see [License](#license).
+10. **Licence scope.** Code and documentation are MIT-licensed; market data fetched at runtime stays subject to its providers' terms, and the legacy CSV is included unchanged for audit — see [License](#license).
 
 ## FAQ
 
@@ -474,7 +474,7 @@ No. All market data comes from public endpoints. An optional CoinGecko demo key 
 
 ### Is it free, and can I reuse the code?
 
-It is free to run — there are no paid services, accounts or keys. Reuse of the code is a separate question: **no licence has been chosen yet** (the repository has no `LICENSE` file), so default copyright applies and you should ask the owner before reusing it. See [License](#license).
+It is free to run — there are no paid services, accounts or keys — and the code and documentation are released under the [MIT License](LICENSE) (© 2026 Sidtyagi001). You may use, modify and redistribute them, including commercially, as long as the copyright and permission notice are kept. Third-party market data fetched at runtime remains subject to its providers' terms. See [License](#license).
 
 ### Why does the history start in August 2017?
 
@@ -538,4 +538,11 @@ This software is provided for **research and educational purposes only**. It is 
 
 ## License
 
-**No license has been chosen yet.** The original repository did not include one, and adding a license is the repository owner's decision. Until a license file is added, the default "all rights reserved" applies — please contact the owner before reusing the code. A `LICENSE` file was deliberately not created as part of this rebuild. If you are the owner, pick a license (for example MIT or Apache-2.0 for permissive use) and add it as `LICENSE`.
+This project is released under the **[MIT License](LICENSE)** — © 2026 Sidtyagi001.
+
+You are free to use, copy, modify, merge, publish, distribute, sublicense and sell copies of the code and documentation, provided the copyright notice and permission notice are included in all copies or substantial portions. The software is provided "as is", without warranty of any kind.
+
+- **Third-party market data** (Binance, Kraken, Coinbase, CoinGecko) is fetched at runtime from public endpoints and remains subject to each provider's terms; it is not redistributed in this repository.
+- **Legacy material** (`data/raw/bitcoin_dataset.csv`, `notebooks/legacy/`) is kept unchanged from the original repository for audit purposes; check its original provenance if you intend to redistribute it separately.
+
+The licence does not change the [disclaimer](#disclaimer): this is research software, not financial advice.
