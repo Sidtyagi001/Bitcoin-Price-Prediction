@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitcoin AI — Live Demo · Price Prediction &amp; Market Intelligence</title>
+  <meta name="description" content="Try the Bitcoin AI research terminal in your browser: real +1, +7 and +30-day forecasts from eight machine-learning models, causal indicators, walk-forward backtests and a hash-chained forecast ledger. No install or API keys.">
+  <meta name="theme-color" content="#050912">
+  <meta property="og:title" content="Bitcoin AI — try the research terminal in your browser">
+  <meta property="og:description" content="Interactive static demo of the Bitcoin AI Price Prediction & Market Intelligence Platform. Bundled reference snapshot; research and education only.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to demo</a>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="dot" aria-hidden="true"></span> Live demo · no install · no API keys</div>
+        <h1><span class="accent">Bitcoin AI</span> research terminal<span class="thin">Price prediction &amp; market intelligence — try it in your browser</span></h1>
+        <p class="hero-lead">Explore real +1, +7 and +30-day forecasts from eight machine-learning models, causal indicators, a leak-free walk-forward backtest and a hash-chained forecast ledger. This demo runs on a bundled reference snapshot, so it opens instantly with nothing to sign up for.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#app">Open the terminal <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#use-cases">Try a use case</a>
+          <a class="btn btn-ghost" href="https://github.com/Sidtyagi001/Bitcoin-Price-Prediction" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-proof" aria-label="Demo at a glance">
+        <div class="proof-tile accent"><b>8</b><span>ML models</span></div>
+        <div class="proof-tile cyan"><b>3</b><span>forecast horizons</span></div>
+        <div class="proof-tile violet"><b>24</b><span>trained artifacts</span></div>
+        <div class="proof-tile"><b>0</b><span>install steps</span></div>
+        <p class="proof-disclaimer"><strong>Static demo:</strong> reference snapshot through 25 Dec 2026. Forecasts and metrics come from the real Python pipeline; live refresh and persistent ledger writes are demonstrated locally in your browser. Research and education only — not financial advice.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell" id="app">
+    <aside class="sidebar" aria-label="Terminal navigation">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">₿</div>
+        <div>
+          <div class="brand-title">Bitcoin AI Terminal</div>
+          <div class="brand-sub">Market Intelligence</div>
+        </div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" id="nav" aria-label="Demo sections">
+        <button type="button" data-view="overview" aria-current="page"><span class="n">01</span><span>Market Overview</span><span class="nav-dot" aria-hidden="true"></span></button>
+        <button type="button" data-view="market"><span class="n">02</span><span>Market Analysis</span><span class="nav-dot" aria-hidden="true"></span></button>
+        <button type="button" data-view="forecast"><span class="n">03</span><span>AI Prediction Center</span><span class="nav-dot" aria-hidden="true"></span></button>
+        <button type="button" data-view="models"><span class="n">04</span><span>AI Model Laboratory</span><span class="nav-dot" aria-hidden="true"></span></button>
+        <button type="button" data-view="backtest"><span class="n">05</span><span>Backtesting Laboratory</span><span class="nav-dot" aria-hidden="true"></span></button>
+        <button type="button" data-view="data"><span class="n">06</span><span>Data Center</span><span class="nav-dot" aria-hidden="true"></span></button>
+        <button type="button" data-view="ledger"><span class="n">07</span><span>Prediction vs Reality</span><span class="nav-dot" aria-hidden="true"></span></button>
+      </nav>
+      <div class="side-foot" id="side-foot" aria-label="Demo status"></div>
+    </aside>
+
+    <main class="main" id="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-kicker">Interactive demo</span>
+          <span class="pill pill-snapshot"><span class="pdot" aria-hidden="true"></span> Snapshot · 25 Dec 2026</span>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-sm" href="#use-cases">Use cases</a>
+          <a class="btn btn-sm" href="https://github.com/Sidtyagi001/Bitcoin-Price-Prediction" target="_blank" rel="noopener">GitHub repo ↗</a>
+          <a class="btn btn-sm btn-primary" href="https://github.com/Sidtyagi001/Bitcoin-Price-Prediction#quick-start" target="_blank" rel="noopener">Install locally ↗</a>
+        </div>
+      </div>
+
+      <div id="view" class="view" tabindex="-1">
+        <div class="loading-state">
+          <div class="spinner" aria-hidden="true"></div>
+          <div><b>Loading the bundled reference snapshot…</b><br><span>BTC daily, 4-hour and 1-hour candles · 24 model artifacts · walk-forward backtest</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-foot">
+    <div class="foot-copy">
+      <b>Research and education only.</b> This demo is not financial, investment or tax advice. Forecasts are statistical estimates with wide uncertainty; in the reference walk-forward backtest no model meaningfully beat the naive “price in h days = today’s close” baseline. Past performance does not predict future results. Crypto assets are highly volatile.
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/Sidtyagi001/Bitcoin-Price-Prediction#readme" target="_blank" rel="noopener">README</a>
+      <a href="https://github.com/Sidtyagi001/Bitcoin-Price-Prediction#quick-start" target="_blank" rel="noopener">Installation</a>
+      <a href="https://github.com/Sidtyagi001/Bitcoin-Price-Prediction/blob/main/docs/USAGE.md" target="_blank" rel="noopener">Usage guide</a>
+      <a href="https://github.com/Sidtyagi001/Bitcoin-Price-Prediction/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="error-state" style="margin: 20px auto; max-width: 760px; padding: 20px;">
+      <b>JavaScript is required for the interactive demo.</b>
+      The terminal computes indicators, charts and ledger hashes in your browser. You can still read the project and installation steps in the <a href="https://github.com/Sidtyagi001/Bitcoin-Price-Prediction#readme">GitHub README</a>.
+    </div>
+  </noscript>
+
+  <script src="demo-core.js"></script>
+  <script src="charts.js"></script>
+  <script src="views-main.js"></script>
+  <script src="views-lab.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -12,6 +12,12 @@
 
 A production-style research platform that forecasts Bitcoin at **+1, +7 and +30 days** with **eight machine-learning models**, evaluates them without look-ahead bias (chronological splits plus a rolling walk-forward backtest against naive baselines), and keeps every published forecast in a **tamper-evident, append-only ledger** so predictions can be scored against what actually happened — in a dark, seven-section Streamlit terminal.
 
+> ### ▶ Try it live — no install, no API keys
+>
+> **[Open the live browser demo →](https://sidtyagi001.github.io/Bitcoin-Price-Prediction/)**
+>
+> The seven-section terminal also runs as a static site on GitHub Pages, on desktop and mobile. It shows the real reference-run forecasts, model metrics, backtest results and browser-computed indicators on a bundled snapshot (data through 25 Dec 2026); anything that would need a server is clearly simulated and labelled. [What the demo shows](#try-the-live-demo-browser-demo) · [Demo vs installed platform](#demo-vs-installed-platform)
+
 > **What the evidence says (read this first).** In the full leak-free walk-forward backtest over 1,498–1,511 daily forecast origins (November 2022 → December 2026), **no model meaningfully beat the naive "tomorrow's price ≈ today's price" baseline.** At +1 day the best model (Random Forest) was 0.1 % *worse* than naive on RMSE; at +7 days N-BEATS was 0.1 % better on RMSE but worse on MAE; at +30 days the naive baseline beat every model. Directional accuracy sits around a coin flip (44–56 %). That is the honest result, and it is roughly what an efficient, near-random-walk market predicts. The value of this repository is the rigour of the pipeline, the evaluation and the accountability ledger — **not** a promise that Bitcoin can be predicted. See [Results](#results-reference-run).
 
 ![Bitcoin AI Terminal — Market Overview (hero)](docs/images/hero.png)
@@ -20,6 +26,7 @@ A production-style research platform that forecasts Bitcoin at **+1, +7 and +30 
 
 ## Contents
 
+- [Try the live demo (browser demo)](#try-the-live-demo-browser-demo) — what it is, use cases, real vs simulated
 - [Why this project exists](#why-this-project-exists)
 - [Features](#features)
 - [Screenshots](#screenshots)
@@ -46,6 +53,7 @@ A production-style research platform that forecasts Bitcoin at **+1, +7 and +30 
 | Question | Short answer |
 |----------|--------------|
 | **What is this?** | A CPU-only Python research platform with a Streamlit dashboard. It forecasts Bitcoin at +1, +7 and +30 days with eight machine-learning models, evaluates them without look-ahead bias against naive baselines, and scores every published forecast against what actually happened. |
+| **Can I try it without installing?** | Yes — **[open the live browser demo](https://sidtyagi001.github.io/Bitcoin-Price-Prediction/)**, no install or API keys. It runs the real reference-run forecasts, indicators and backtest on a bundled 25 Dec 2026 snapshot and labels what is simulated. [Try the live demo](#try-the-live-demo-browser-demo) |
 | **Does any model beat the market?** | No. In the leak-free walk-forward backtest no model meaningfully beat the naive "price in `h` days = today's close" baseline, and directional accuracy is a coin flip (44–56 %). [See the backtest](#walk-forward-backtest-the-honest-test). |
 | **Which models are included?** | Linear Regression, Random Forest, XGBoost, LightGBM, Support Vector Regression, LSTM, GRU and N-BEATS — 24 trained artifacts per run. [Models](#models) |
 | **Where does the data come from?** | Binance Spot public klines (BTCUSDT, used as a BTC/USD proxy, history from 2017-08-17) with Kraken → Coinbase → CoinGecko failover. No API keys. [Data and provenance](#market-data-and-provenance) |
@@ -53,6 +61,40 @@ A production-style research platform that forecasts Bitcoin at **+1, +7 and +30 
 | **How long does it take?** | Training ~7 minutes on CPU; full walk-forward backtest ~63 minutes; tests ~1 minute; the dashboard opens in seconds once artifacts exist. |
 | **Is it free, and what is the licence?** | Free to run — no paid services, accounts or keys. Code and docs are released under the **MIT License** (© 2026 Sidtyagi001); third-party market data keeps its providers' terms. [License](#license) · [LICENSE](LICENSE) |
 | **Is it financial advice?** | No — it is a research and education tool. [Disclaimer](#disclaimer) |
+
+---
+
+## Try the live demo (browser demo)
+
+**▶ [Open the live demo →](https://sidtyagi001.github.io/Bitcoin-Price-Prediction/)** — it runs in any modern desktop or mobile browser. Nothing to install, no API keys, no sign-up, and your clicks stay in your own browser.
+
+**What it is.** A static, zero-build version of the seven-section terminal, served by GitHub Pages from [`docs/`](docs/index.html). It is not a mock-up: the forecast cards, model leaderboard, backtest ranking, candles and indicators all come from the same reference run described in this README (training run `20261227-061947`, data through **25 Dec 2026**, last close **$49,907.12**). The causal indicator math and the SHA-256 ledger hash chain were ported to plain JavaScript and re-checked against the Python implementations, so candles and indicators are computed in your browser from the bundled Binance snapshot rather than pre-rendered.
+
+### Use cases — things you can try in two minutes
+
+- **Check the latest forecast for a model you care about.** Open *AI Prediction Center*, pick N-BEATS and `+7d`, and compare its predicted price, expected change and 80 % interval with Linear Regression.
+- **Play with the indicator studio.** In *Market Analysis* switch between `1h / 4h / 1d / 1w` (weekly bars are resampled in your browser), change the look-back window, toggle SMA 20/50, EMA 12/26, Bollinger Bands and volume, and hover candles for OHLC tooltips.
+- **See the honest backtest for yourself.** In *Backtesting Laboratory* rank `+1d`, `+7d` and `+30d` by RMSE, MAE, directional accuracy or edge vs naive. Ranked by RMSE, the naive baseline is the top row at `+1d` and `+30d`.
+- **Watch a forecast settle.** In *Prediction vs Reality* press **Resolve 8 pending +1d forecasts with sample bar** (the bundled 26 Dec 2026 close, $49,345.75) to score the eight `+1d` forecasts (MAE $665.39, directional accuracy 25 %), then **Verify hash chain**.
+- **Record your own ledger entries.** Press **Clear demo ledger**, go to *AI Prediction Center* and press **Record 8 new +1d forecasts in demo ledger**, then resolve them back in *Prediction vs Reality*. **Export CSV** downloads what is stored.
+- **Break the chain on purpose.** Edit any saved record through your browser's dev tools and reload: the status pill reports the first altered record (`chain broken at N`), and **Reset to sample ledger** repairs it.
+- **Use a shortcut.** The four *Use cases* cards on the overview jump straight to pre-set views (daily tape, model stress test, backtest scoreboard, ledger resolution).
+
+### Demo vs installed platform
+
+Every number presented as a forecast, metric or bar is real output of the reference run. What the static demo cannot do is fetch live prices, retrain models, rerun the 63-minute backtest or write to SQLite, so those parts are simulated in the browser and labelled in the UI:
+
+| Area | Installed platform | Live demo |
+|------|--------------------|-----------|
+| Market data | Live fetch from Binance with Kraken → Coinbase → CoinGecko failover, cache TTL and stale labelling | Bundled snapshot (`1d`, `4h`, `1h`; `1w` resampled from `1d`); no network calls, no refresh |
+| Forecasts | Trained artifacts produce fresh forecasts on demand and record them | Shows the 24 real forecasts of the reference run; "Record … new … forecasts" copies them into the browser ledger |
+| Models | Train all 8 models and inspect held-out metrics | Read-only leaderboard, inspector, hyperparameters and stored feature importances from the saved manifest; no retraining |
+| Backtest | Full walk-forward run (~63 min on CPU) | Bundled reference-run results (33 series; 1,511 / 1,508 / 1,498 origins for `+1d` / `+7d` / `+30d`) |
+| Ledger | Append-only SQLite table in `artifacts/ledger/` | `localStorage` in your browser (key `bitcoin-ai-demo-ledger-v1`), same canonical SHA-256 hash chain, seeded with the 24 pending records. Clearing site data resets it; **Reset to sample ledger** restores the seed |
+| Resolving | Pending records resolve against freshly fetched daily closes | Only the one bundled extra complete bar (26 Dec 2026) is available, so only the eight `+1d` forecasts can resolve; `+7d` and `+30d` stay pending. A partial 27 Dec bar is bundled but intentionally excluded |
+| Data Center | Cache table, refresh, downloads, processed preview | Bundled snapshots and provenance, integrity checks recomputed in your browser, preprocessing summary and a file list |
+
+**How it is hosted.** The demo is plain HTML, CSS and JavaScript with no build step, no CDN, no external fonts and no third-party scripts: [`docs/index.html`](docs/index.html), [`docs/site.css`](docs/site.css), `demo-core.js`, `charts.js`, `views-main.js`, `views-lab.js`, `app.js` and the JSON snapshots in [`docs/sample/`](docs/sample). To publish it from your own fork, enable **Settings → Pages → Deploy from a branch → `main` / `/docs`** (or copy `docs/` to any static host). Do not open `docs/index.html` straight from disk — browsers block `fetch()` on `file://`, so serve it over HTTP, for example `python -m http.server 8000 --directory docs`.
 
 ---
 
@@ -313,6 +355,8 @@ The ledger at `artifacts/ledger/predictions.db` currently holds **24 pending rec
 
 **Prerequisites:** Python 3.11 (tested; 3.10+ expected to work), ~2 GB free disk, no GPU, no API keys.
 
+**In a hurry?** [Open the live browser demo](https://sidtyagi001.github.io/Bitcoin-Price-Prediction/) — nothing to install. Everything below sets up the full platform locally.
+
 ```bash
 git clone https://github.com/Sidtyagi001/Bitcoin-Price-Prediction.git
 cd Bitcoin-Price-Prediction
@@ -387,6 +431,8 @@ No secret is required anywhere. `.env` is gitignored; never commit keys.
 ├── data/raw/bitcoin_dataset.csv  # preserved legacy dataset (audit only)
 ├── notebooks/legacy/             # preserved original notebook (audit only)
 ├── docs/                         # AUDIT, PROJECT_GUIDE, USAGE, SEO, images/
+│   ├── index.html · site.css · demo-core.js · charts.js · views-main.js · views-lab.js · app.js  # live browser demo
+│   └── sample/                   # bundled JSON snapshot + reference-run outputs for the demo
 ├── artifacts/                    # runtime: cache/, models/, ledger/, reports/, logs/ (gitignored)
 ├── llms.txt · README.md · CONTRIBUTING.md · SECURITY.md · CODE_OF_CONDUCT.md · CHANGELOG.md
 └── requirements.txt · requirements-dev.txt · pytest.ini · .env.example
@@ -416,6 +462,7 @@ python -m pytest -q
 
 | Document | What is inside |
 |----------|----------------|
+| [docs/index.html](docs/index.html) | Live browser demo (GitHub Pages): seven views on a bundled snapshot, browser-computed indicators, clearly simulated non-browser features and a browser-local hash-chained ledger |
 | [docs/USAGE.md](docs/USAGE.md) | Task guide: install, train, backtest, dashboard tour, record/resolve forecasts, data & caching, CLI reference, Python API, troubleshooting |
 | [docs/PROJECT_GUIDE.md](docs/PROJECT_GUIDE.md) | Architecture and module-by-module walkthrough, design decisions, data flow, how to extend models/features/providers |
 | [docs/AUDIT.md](docs/AUDIT.md) | Audit of the legacy dataset (leakage, sparsity, VIF), evaluation audit, backtest findings, known limitations, reproducibility log |

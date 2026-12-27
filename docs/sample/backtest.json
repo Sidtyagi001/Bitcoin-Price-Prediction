@@ -1,0 +1,381 @@
+{
+ "source": "README reference run (backtest report created 2026-12-26T10:24:27Z)",
+ "created_at": "2026-12-26T10:24:27Z",
+ "duration_s": 3777.5,
+ "config": {
+  "initial_train_fraction": 0.55,
+  "refit_every": 30,
+  "deep_refit_every": 180
+ },
+ "data": {
+  "rows": 3418,
+  "first_bar": "2017-08-17",
+  "last_bar": "2026-12-25",
+  "provider_label": "Binance Spot (public REST)"
+ },
+ "horizons": {
+  "1": {
+   "origins": 1511,
+   "origin_range": [
+    "2022-11-05",
+    "2026-12-24"
+   ],
+   "tabular_refits": 51,
+   "deep_refits": 9,
+   "results": [
+    {
+     "model": "naive",
+     "label": "Naive (last price)",
+     "rmse": 1665.9,
+     "mae": 1099.9,
+     "mape_pct": 1.72,
+     "directional_accuracy": 0.499,
+     "vs_naive_rmse_pct": 0,
+     "type": "baseline"
+    },
+    {
+     "model": "random_forest",
+     "label": "Random Forest",
+     "rmse": 1667.9,
+     "mae": 1105.2,
+     "mape_pct": 1.73,
+     "directional_accuracy": 0.5,
+     "vs_naive_rmse_pct": 0.1,
+     "type": "model"
+    },
+    {
+     "model": "drift",
+     "label": "Drift",
+     "rmse": 1668.1,
+     "mae": 1102.2,
+     "mape_pct": 1.72,
+     "directional_accuracy": 0.499,
+     "vs_naive_rmse_pct": 0.1,
+     "type": "baseline"
+    },
+    {
+     "model": "gru",
+     "label": "GRU",
+     "rmse": 1668.6,
+     "mae": 1103.4,
+     "mape_pct": 1.72,
+     "directional_accuracy": 0.504,
+     "vs_naive_rmse_pct": 0.2,
+     "type": "model"
+    },
+    {
+     "model": "lstm",
+     "label": "LSTM",
+     "rmse": 1674.6,
+     "mae": 1106.8,
+     "mape_pct": 1.73,
+     "directional_accuracy": 0.493,
+     "vs_naive_rmse_pct": 0.5,
+     "type": "model"
+    },
+    {
+     "model": "nbeats",
+     "label": "N-BEATS",
+     "rmse": 1675,
+     "mae": 1116.1,
+     "mape_pct": 1.74,
+     "directional_accuracy": 0.505,
+     "vs_naive_rmse_pct": 0.5,
+     "type": "model"
+    },
+    {
+     "model": "linear_regression",
+     "label": "Linear Regression",
+     "rmse": 1688,
+     "mae": 1135.6,
+     "mape_pct": 1.79,
+     "directional_accuracy": 0.502,
+     "vs_naive_rmse_pct": 1.3,
+     "type": "model"
+    },
+    {
+     "model": "xgboost",
+     "label": "XGBoost",
+     "rmse": 1723.7,
+     "mae": 1158,
+     "mape_pct": 1.82,
+     "directional_accuracy": 0.488,
+     "vs_naive_rmse_pct": 3.5,
+     "type": "model"
+    },
+    {
+     "model": "lightgbm",
+     "label": "LightGBM",
+     "rmse": 1753.3,
+     "mae": 1178.5,
+     "mape_pct": 1.85,
+     "directional_accuracy": 0.49700000000000005,
+     "vs_naive_rmse_pct": 5.2,
+     "type": "model"
+    },
+    {
+     "model": "svr",
+     "label": "Support Vector Regression",
+     "rmse": 1807.2,
+     "mae": 1220.9,
+     "mape_pct": 1.95,
+     "directional_accuracy": 0.51,
+     "vs_naive_rmse_pct": 8.5,
+     "type": "model"
+    },
+    {
+     "model": "linear_trend",
+     "label": "Linear trend (log price)",
+     "rmse": 27022.4,
+     "mae": 21649.1,
+     "mape_pct": 41.32,
+     "directional_accuracy": 0.494,
+     "vs_naive_rmse_pct": 1522,
+     "type": "baseline"
+    }
+   ]
+  },
+  "7": {
+   "origins": 1508,
+   "origin_range": [
+    "2022-11-02",
+    "2026-12-18"
+   ],
+   "tabular_refits": 51,
+   "deep_refits": 9,
+   "results": [
+    {
+     "model": "nbeats",
+     "label": "N-BEATS",
+     "rmse": 4309.6,
+     "mae": 3036.4,
+     "mape_pct": 4.83,
+     "directional_accuracy": 0.507,
+     "vs_naive_rmse_pct": -0.1,
+     "type": "model"
+    },
+    {
+     "model": "naive",
+     "label": "Naive (last price)",
+     "rmse": 4314.4,
+     "mae": 3025.3,
+     "mape_pct": 4.8,
+     "directional_accuracy": 0.516,
+     "vs_naive_rmse_pct": 0,
+     "type": "baseline"
+    },
+    {
+     "model": "drift",
+     "label": "Drift",
+     "rmse": 4354.3,
+     "mae": 3055.9,
+     "mape_pct": 4.85,
+     "directional_accuracy": 0.516,
+     "vs_naive_rmse_pct": 0.9,
+     "type": "baseline"
+    },
+    {
+     "model": "lstm",
+     "label": "LSTM",
+     "rmse": 4356.7,
+     "mae": 3056.8,
+     "mape_pct": 4.85,
+     "directional_accuracy": 0.529,
+     "vs_naive_rmse_pct": 1,
+     "type": "model"
+    },
+    {
+     "model": "gru",
+     "label": "GRU",
+     "rmse": 4358.3,
+     "mae": 3055.8,
+     "mape_pct": 4.84,
+     "directional_accuracy": 0.499,
+     "vs_naive_rmse_pct": 1,
+     "type": "model"
+    },
+    {
+     "model": "linear_regression",
+     "label": "Linear Regression",
+     "rmse": 4452.3,
+     "mae": 3232.5,
+     "mape_pct": 5.19,
+     "directional_accuracy": 0.5,
+     "vs_naive_rmse_pct": 3.2,
+     "type": "model"
+    },
+    {
+     "model": "random_forest",
+     "label": "Random Forest",
+     "rmse": 4504.9,
+     "mae": 3215.8,
+     "mape_pct": 5.12,
+     "directional_accuracy": 0.498,
+     "vs_naive_rmse_pct": 4.4,
+     "type": "model"
+    },
+    {
+     "model": "xgboost",
+     "label": "XGBoost",
+     "rmse": 4892.4,
+     "mae": 3495.7,
+     "mape_pct": 5.53,
+     "directional_accuracy": 0.519,
+     "vs_naive_rmse_pct": 13.4,
+     "type": "model"
+    },
+    {
+     "model": "svr",
+     "label": "Support Vector Regression",
+     "rmse": 4901.6,
+     "mae": 3521.5,
+     "mape_pct": 5.59,
+     "directional_accuracy": 0.517,
+     "vs_naive_rmse_pct": 13.6,
+     "type": "model"
+    },
+    {
+     "model": "lightgbm",
+     "label": "LightGBM",
+     "rmse": 4928.8,
+     "mae": 3553.4,
+     "mape_pct": 5.64,
+     "directional_accuracy": 0.525,
+     "vs_naive_rmse_pct": 14.2,
+     "type": "model"
+    },
+    {
+     "model": "linear_trend",
+     "label": "Linear trend (log price)",
+     "rmse": 27296.1,
+     "mae": 21864.2,
+     "mape_pct": 41.67,
+     "directional_accuracy": 0.495,
+     "vs_naive_rmse_pct": 533,
+     "type": "baseline"
+    }
+   ]
+  },
+  "30": {
+   "origins": 1498,
+   "origin_range": [
+    "2022-10-20",
+    "2026-11-25"
+   ],
+   "tabular_refits": 50,
+   "deep_refits": 9,
+   "results": [
+    {
+     "model": "naive",
+     "label": "Naive (last price)",
+     "rmse": 9675.7,
+     "mae": 6989.7,
+     "mape_pct": 11.16,
+     "directional_accuracy": 0.561,
+     "vs_naive_rmse_pct": 0,
+     "type": "baseline"
+    },
+    {
+     "model": "nbeats",
+     "label": "N-BEATS",
+     "rmse": 9909.6,
+     "mae": 7240,
+     "mape_pct": 11.8,
+     "directional_accuracy": 0.515,
+     "vs_naive_rmse_pct": 2.4,
+     "type": "model"
+    },
+    {
+     "model": "gru",
+     "label": "GRU",
+     "rmse": 9920.5,
+     "mae": 7167.3,
+     "mape_pct": 11.58,
+     "directional_accuracy": 0.537,
+     "vs_naive_rmse_pct": 2.5,
+     "type": "model"
+    },
+    {
+     "model": "lstm",
+     "label": "LSTM",
+     "rmse": 9959.3,
+     "mae": 7211.3,
+     "mape_pct": 11.61,
+     "directional_accuracy": 0.529,
+     "vs_naive_rmse_pct": 2.9,
+     "type": "model"
+    },
+    {
+     "model": "drift",
+     "label": "Drift",
+     "rmse": 10024.6,
+     "mae": 7202,
+     "mape_pct": 11.51,
+     "directional_accuracy": 0.561,
+     "vs_naive_rmse_pct": 3.6,
+     "type": "baseline"
+    },
+    {
+     "model": "linear_regression",
+     "label": "Linear Regression",
+     "rmse": 10864.7,
+     "mae": 8092.6,
+     "mape_pct": 12.85,
+     "directional_accuracy": 0.525,
+     "vs_naive_rmse_pct": 12.3,
+     "type": "model"
+    },
+    {
+     "model": "random_forest",
+     "label": "Random Forest",
+     "rmse": 12453.2,
+     "mae": 9122.4,
+     "mape_pct": 14.55,
+     "directional_accuracy": 0.43700000000000006,
+     "vs_naive_rmse_pct": 28.7,
+     "type": "model"
+    },
+    {
+     "model": "svr",
+     "label": "Support Vector Regression",
+     "rmse": 12501,
+     "mae": 9243.4,
+     "mape_pct": 14.56,
+     "directional_accuracy": 0.515,
+     "vs_naive_rmse_pct": 29.2,
+     "type": "model"
+    },
+    {
+     "model": "xgboost",
+     "label": "XGBoost",
+     "rmse": 13007.5,
+     "mae": 9601.7,
+     "mape_pct": 15.33,
+     "directional_accuracy": 0.48,
+     "vs_naive_rmse_pct": 34.4,
+     "type": "model"
+    },
+    {
+     "model": "lightgbm",
+     "label": "LightGBM",
+     "rmse": 14069.9,
+     "mae": 10133.2,
+     "mape_pct": 15.85,
+     "directional_accuracy": 0.501,
+     "vs_naive_rmse_pct": 45.4,
+     "type": "model"
+    },
+    {
+     "model": "linear_trend",
+     "label": "Linear trend (log price)",
+     "rmse": 28270.3,
+     "mae": 22654.8,
+     "mape_pct": 42.76,
+     "directional_accuracy": 0.551,
+     "vs_naive_rmse_pct": 192,
+     "type": "baseline"
+    }
+   ]
+  }
+ }
+}
